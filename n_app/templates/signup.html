@@ -1,0 +1,338 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        ClientFlow CRM |
+        {% if role == "admin" %}
+            Create Admin
+        {% else %}
+            Create Sales Account
+        {% endif %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/auth.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="bg">
+
+    <div class="blob one"></div>
+
+    <div class="blob two"></div>
+
+    <div class="blob three"></div>
+
+</div>
+
+<section class="login-section">
+
+<div class="login-container">
+
+    <!-- LEFT PANEL -->
+
+    <div class="left-panel">
+
+        <div class="brand">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+            </div>
+
+            <div>
+
+                <h2>ClientFlow CRM</h2>
+
+                <span>
+
+                    {% if role == "admin" %}
+
+                        Create Admin Account
+
+                    {% else %}
+
+                        Create Sales Account
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="hero-content">
+
+            <span class="badge">
+
+                Admin Panel
+
+            </span>
+
+            <h1>
+
+                {% if role == "admin" %}
+
+                    Create Admin
+
+                {% else %}
+
+                    Create Sales Account
+
+                {% endif %}
+
+            </h1>
+
+            <p>
+
+                {% if role == "admin" %}
+
+                    Create a new administrator account to manage ClientFlow CRM.
+
+                {% else %}
+
+                    Create a new sales account for your CRM team.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <div class="dashboard">
+
+            <img
+                src="{% static 'images/signup-preview.png' %}"
+                alt="Signup">
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+        <div class="card">
+
+            <h2>
+
+                {% if role == "admin" %}
+
+                    Create Admin
+
+                {% else %}
+
+                    Create Sales Account
+
+                {% endif %}
+
+            </h2>
+
+            <p class="subtitle">
+
+                {% if role == "admin" %}
+
+                    Create a new administrator account.
+
+                {% else %}
+
+                    Create a new sales account.
+
+                {% endif %}
+
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="role"
+                    value="{{ role }}">
+
+                <!-- Username -->
+
+                <div class="input-group">
+
+                    <label>Username</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Enter Username"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- Email -->
+
+                <div class="input-group">
+
+                    <label>Email Address</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter Email"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- Phone -->
+
+                <div class="input-group">
+
+                    <label>Phone Number</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="text"
+                            name="phone"
+                            placeholder="Enter Phone Number"
+                            required>
+
+                    </div>
+
+                </div>
+                <!-- Password -->
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            id="password"
+                            type="password"
+                            name="password"
+                            placeholder="Enter Password"
+                            required>
+
+                        <i
+                            id="togglePassword"
+                            class="fa-regular fa-eye eye"></i>
+
+                    </div>
+
+                </div>
+
+                <!-- Confirm Password -->
+
+                <div class="input-group">
+
+                    <label>Confirm Password</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            id="confirmPassword"
+                            type="password"
+                            name="confirm_password"
+                            placeholder="Confirm Password"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    {% if role == "admin" %}
+
+                        Create Admin
+
+                    {% else %}
+
+                        Create Sales Account
+
+                    {% endif %}
+
+                </button>
+
+            </form>
+
+            <div class="divider">
+
+                <span>
+
+                    {% if role == "admin" %}
+
+                        Administrator Access
+
+                    {% else %}
+
+                        Sales Team Registration
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+            <div class="bottom-text">
+
+                <a href="{% url 'settings' %}">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Settings
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<script src="{% static 'js/auth.js' %}"></script>
+
+</body>
+
+</html>

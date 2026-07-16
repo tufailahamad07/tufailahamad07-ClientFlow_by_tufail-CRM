@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+
+About | ClientFlow CRM
+
+{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="about-hero">
+
+    <div class="about-container">
+
+        <div class="about-left">
+
+            <span class="section-tag">
+
+                ABOUT CLIENTFLOW
+
+            </span>
+
+            <h1>
+
+                Empowering Businesses
+                With Smart CRM Solutions
+
+            </h1>
+
+            <p>
+
+                ClientFlow CRM helps businesses manage clients,
+                projects, payments and sales teams from one
+                centralized dashboard.
+
+            </p>
+
+            <a href="{% url 'contact' %}" class="btn-primary">
+
+                Contact Us
+
+            </a>
+
+        </div>
+
+        <div class="about-right">
+
+            <img src="{% static 'images/about-dashboard.png' %}" alt="About">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHO WE ARE ================= -->
+
+<section class="about-section">
+
+    <div class="section-header">
+
+        <span>
+
+            WHO WE ARE
+
+        </span>
+
+        <h2>
+
+            One Platform For Complete Business Management
+
+        </h2>
+
+        <p>
+
+            ClientFlow CRM is built to simplify customer management,
+            project tracking and payment monitoring with a modern,
+            easy-to-use interface.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MISSION VISION ================= -->
+
+<section class="mission">
+
+    <div class="mission-card">
+
+        <i class="fa-solid fa-bullseye"></i>
+
+        <h3>
+
+            Our Mission
+
+        </h3>
+
+        <p>
+
+            To help businesses automate client management
+            and improve productivity.
+
+        </p>
+
+    </div>
+
+    <div class="mission-card">
+
+        <i class="fa-solid fa-eye"></i>
+
+        <h3>
+
+            Our Vision
+
+        </h3>
+
+        <p>
+
+            To become a trusted CRM platform for startups,
+            agencies and growing businesses.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHY US ================= -->
+
+<section class="why-us">
+
+    <div class="section-header">
+
+        <span>
+
+            WHY CLIENTFLOW
+
+        </span>
+
+        <h2>
+
+            Why Businesses Choose Us
+
+        </h2>
+
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3>
+
+                Client Management
+
+            </h3>
+
+            <p>
+
+                Organize every client in one place.
+
+            </p>
+
+        </div>
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h3>
+
+                Analytics
+
+            </h3>
+
+            <p>
+
+                Beautiful reports with real-time insights.
+
+            </p>
+
+        </div>
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <h3>
+
+                Payment Tracking
+
+            </h3>
+
+            <p>
+
+                Never miss pending payments again.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="about-stats">
+
+    <div class="stat-box">
+
+        <h2>
+
+            500+
+
+        </h2>
+
+        <p>
+
+            Clients Managed
+
+        </p>
+
+    </div>
+
+    <div class="stat-box">
+
+        <h2>
+
+            1200+
+
+        </h2>
+
+        <p>
+
+            Projects Completed
+
+        </p>
+
+    </div>
+
+    <div class="stat-box">
+
+        <h2>
+
+            98%
+
+        </h2>
+
+        <p>
+
+            Customer Satisfaction
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="about-cta">
+
+    <h2>
+
+        Ready To Grow Your Business?
+
+    </h2>
+
+    <p>
+
+        Join ClientFlow CRM today and simplify your workflow.
+
+    </p>
+
+    <a href="{% url 'signup' %}" class="btn-primary">
+
+        Get Started
+
+    </a>
+
+</section>
+
+{% endblock %}

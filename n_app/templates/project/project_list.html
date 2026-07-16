@@ -1,0 +1,285 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Projects | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Projects
+{% endblock %}
+
+{% block page_subtitle %}
+Manage all client projects.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<!-- ======================================
+            TOOLBAR
+======================================= -->
+
+<div class="action-bar">
+
+    <form method="GET">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search project...">
+
+        </div>
+
+    </form>
+
+    <a
+        href="{% url 'add_project' %}"
+        class="btn btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Project
+
+    </a>
+
+</div>
+
+<!-- ======================================
+            PROJECT TABLE
+======================================= -->
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            Project Directory
+
+        </h3>
+
+        <span>
+
+            Total :
+
+            {{ projects|length }}
+
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Project</th>
+
+                    <th>Client</th>
+
+                    <th>Package</th>
+
+                    <th>Paid</th>
+
+                    <th>Remaining</th>
+
+                    <th>Status</th>
+
+                    <th>Deadline</th>
+
+                    <th style="text-align:center;">
+
+                        Actions
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for project in projects %}
+
+                <tr>
+
+                    <td>
+
+                        {{ forloop.counter }}
+
+                    </td>
+
+                    <td>
+
+                        <strong>
+
+                            {{ project.project_name }}
+
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {{ project.client.client_name }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ project.package_amount }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ project.total_paid }}
+
+                    </td>
+
+                    <td>
+                                            ₹ {{ project.remaining_amount }}
+
+                    </td>
+
+                    <td>
+
+                        {% if project.status == "Completed" %}
+
+                        <span class="badge badge-success">
+
+                            Completed
+
+                        </span>
+
+                        {% elif project.status == "Running" %}
+
+                        <span class="badge badge-primary">
+
+                            Running
+
+                        </span>
+
+                        {% elif project.status == "Cancelled" %}
+
+                        <span class="badge badge-danger">
+
+                            Cancelled
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge badge-warning">
+
+                            Pending
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ project.deadline|date:"d M Y" }}
+
+                    </td>
+
+                    <td style="text-align:center;">
+
+                        <a
+
+                            href="{% url 'edit_project' project.id %}"
+
+                            class="action-btn edit-btn"
+
+                            title="Edit">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </a>
+
+                        <a
+
+                            href="{% url 'delete_project' project.id %}"
+
+                            class="action-btn delete-btn"
+
+                            title="Delete">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="9" class="empty-row">
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                        <br><br>
+
+                        No Projects Found
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+const searchInput=document.getElementById("searchInput");
+
+if(searchInput){
+
+let timer;
+
+searchInput.addEventListener("keyup",function(){
+
+clearTimeout(timer);
+
+timer=setTimeout(()=>{
+
+this.form.submit();
+
+},400);
+
+});
+
+}
+
+</script>
+
+{% endblock %}

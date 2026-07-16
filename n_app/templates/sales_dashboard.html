@@ -1,0 +1,735 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Sales Dashboard | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Sales Dashboard
+{% endblock %}
+
+{% block page_subtitle %}
+Welcome back, {{ request.user.username }}
+{% endblock %}
+
+{% block dashboard_content %}
+
+<!-- =========================
+        KPI CARDS
+========================= -->
+
+<div class="stats-grid">
+
+    <div class="stat-card card-blue">
+
+        <div class="stat-content">
+
+            <h2>{{ total_clients }}</h2>
+
+            <p>My Clients</p>
+
+        </div>
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-users"></i>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card card-green">
+
+        <div class="stat-content">
+
+            <h2>{{ running_projects }}</h2>
+
+            <p>Running Projects</p>
+
+        </div>
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-spinner"></i>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card card-orange">
+
+        <div class="stat-content">
+
+            <h2>{{ completed_projects }}</h2>
+
+            <p>Completed Projects</p>
+
+        </div>
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card card-red">
+
+        <div class="stat-content">
+
+            <h2>{{ pending_projects }}</h2>
+
+            <p>Pending Projects</p>
+
+        </div>
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-clock"></i>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+        RECENT CLIENTS
+========================= -->
+
+<div class="dashboard-grid">
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-users"></i>
+
+                Recent Clients
+
+            </h3>
+
+            <a href="{% url 'client_list' %}" class="btn btn-outline">
+
+                View All
+
+            </a>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Client</th>
+
+                        <th>Status</th>
+
+                        <th>Assigned</th>
+
+                        <th>Created</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for client in recent_clients %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="client-info">
+
+                                <div class="client-avatar">
+
+                                    {{ client.client_name|slice:":1"|upper }}
+
+                                </div>
+
+                                <strong>
+
+                                    {{ client.client_name }}
+
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            {% if client.status == "Won" %}
+
+                            <span class="badge badge-success">
+
+                                Won
+
+                            </span>
+
+                            {% elif client.status == "Lost" %}
+
+                            <span class="badge badge-danger">
+
+                                Lost
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge badge-primary">
+
+                                {{ client.status }}
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {{ client.assigned_to|default:"-" }}
+
+                        </td>
+
+                        <td>
+
+                            {{ client.created_at|date:"d M Y" }}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="4" class="empty-row">
+
+                            No Clients Found
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+        <!-- =========================
+            RECENT PROJECTS
+    ========================= -->
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                Recent Projects
+
+            </h3>
+
+            <a href="{% url 'project_list' %}" class="btn btn-outline">
+
+                View All
+
+            </a>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Project</th>
+
+                        <th>Client</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for project in recent_projects %}
+
+                    <tr>
+
+                        <td>
+
+                            <strong>
+
+                                {{ project.project_name }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            {{ project.client.client_name }}
+
+                        </td>
+
+                        <td>
+
+                            {% if project.status == "Completed" %}
+
+                            <span class="badge badge-success">
+
+                                Completed
+
+                            </span>
+
+                            {% elif project.status == "Running" %}
+
+                            <span class="badge badge-primary">
+
+                                Running
+
+                            </span>
+
+                            {% elif project.status == "Cancelled" %}
+
+                            <span class="badge badge-danger">
+
+                                Cancelled
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge badge-warning">
+
+                                Pending
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="3" class="empty-row">
+
+                            No Projects Found
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+        QUICK ACTIONS
+========================= -->
+
+<div class="dashboard-grid">
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-bolt"></i>
+
+                Quick Actions
+
+            </h3>
+
+        </div>
+
+        <div class="quick-grid">
+
+            <a
+                href="{% url 'add_client' %}"
+                class="quick-box">
+
+                <div class="quick-icon blue">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>
+
+                        Add Client
+
+                    </h4>
+
+                    <p>
+
+                        Create a new client record.
+
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a
+                href="{% url 'project_list' %}"
+                class="quick-box">
+
+                <div class="quick-icon green">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>
+
+                        My Projects
+
+                    </h4>
+
+                    <p>
+
+                        View assigned projects.
+
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a
+                href="{% url 'payment_list' %}"
+                class="quick-box">
+
+                <div class="quick-icon orange">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>
+
+                        Payments
+
+                    </h4>
+
+                    <p>
+
+                        Track payment records.
+
+                    </p>
+
+                </div>
+
+            </a>
+
+            <a
+                href="{% url 'client_list' %}"
+                class="quick-box">
+
+                <div class="quick-icon purple">
+
+                    <i class="fa-solid fa-address-book"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>
+
+                        My Clients
+
+                    </h4>
+
+                    <p>
+
+                        View assigned clients.
+
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            PERFORMANCE
+    ========================= -->
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-chart-simple"></i>
+
+                Monthly Performance
+
+            </h3>
+
+        </div>
+
+        <div class="progress-item">
+
+            <div class="progress-header">
+
+                <span>Client Target</span>
+
+                <span>70%</span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    style="width:70%;">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="progress-item">
+
+            <div class="progress-header">
+
+                <span>Project Completion</span>
+
+                <span>55%</span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar progress-green"
+                    style="width:55%;">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="progress-item">
+
+            <div class="progress-header">
+
+                <span>Follow-up Rate</span>
+
+                <span>82%</span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar progress-orange"
+                    style="width:82%;">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =========================
+        RECENT ACTIVITY
+========================= -->
+
+<div class="dashboard-grid">
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                Recent Activity
+
+            </h3>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <h4>
+
+                    New Client Added
+
+                </h4>
+
+                <p>
+
+                    A new client has been successfully added to your CRM.
+
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h4>
+
+                    Project Assigned
+
+                </h4>
+
+                <p>
+
+                    A client project has been assigned to you.
+
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <h4>
+
+                    Payment Updated
+
+                </h4>
+
+                <p>
+
+                    Latest payment information has been updated.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+            PROFILE SUMMARY
+    ========================= -->
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-user"></i>
+
+                My Profile
+
+            </h3>
+
+        </div>
+
+        <div class="status-box">
+
+            <div class="status-left">
+
+                <div class="status-icon bg-blue">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+                <div class="status-text">
+
+                    <h4>
+
+                        {{ request.user.username }}
+
+                    </h4>
+
+                    <p>
+
+                        Sales Executive
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mini-card" style="margin-top:20px;">
+
+            <h4>
+
+                Dashboard Summary
+
+            </h4>
+
+            <p>
+
+                Manage your assigned clients, monitor project progress,
+                and keep track of payments from one place.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

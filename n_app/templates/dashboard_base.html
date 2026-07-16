@@ -1,0 +1,521 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        {% block title %}
+
+        ClientFlow CRM
+
+        {% endblock %}
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/dashboard.css' %}">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    {% block css %}
+
+    {% endblock %}
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- ===========================
+                SIDEBAR
+    ============================ -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+
+        <div class="logo">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <h2>
+
+                ClientFlow
+
+            </h2>
+
+        </div>
+
+        <!-- User Card -->
+
+        <div class="sidebar-user">
+
+            <div class="user-avatar">
+
+                {{ request.user.username|slice:":1"|upper }}
+
+            </div>
+
+            <div class="user-info">
+
+                <h4>
+
+                    {{ request.user.username }}
+
+                </h4>
+
+                <span>
+
+                    {% if request.user.role == "admin" %}
+
+                    Administrator
+
+                    {% else %}
+
+                    Sales Executive
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+
+        <ul class="sidebar-menu">
+
+            {% if request.user.role == "admin" %}
+
+            <li>
+
+                <a href="{% url 'admin_dashboard' %}">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>
+
+                        Dashboard
+
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{% url 'client_list' %}">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>
+
+                        Clients
+
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{% url 'project_list' %}">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    <span>
+
+                        Projects
+
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{% url 'payment_list' %}">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <span>
+
+                        Payments
+
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{% url 'contact_list' %}">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <span>
+
+                        Messages
+
+                    </span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="{% url 'settings' %}">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>
+
+                        Settings
+
+                    </span>
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+            {% if request.user.role == "sales" %}
+
+            <li>
+
+                <a href="{% url 'sales_dashboard' %}">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>
+
+                        Dashboard
+
+                    </span>
+
+                </a>
+
+            </li>
+
+            {% endif %}
+            <li class="logout-item">
+
+                <a href="{% url 'logout' %}">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>
+
+                        Logout
+
+                    </span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ===========================
+                MAIN CONTENT
+    ============================ -->
+
+    <main class="main">
+
+        <!-- ===========================
+                TOPBAR
+        ============================ -->
+
+        <div class="topbar">
+
+            <!-- Mobile Menu -->
+
+            <button
+                class="menu-toggle"
+                id="menuToggle">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <!-- Page Heading -->
+
+            <div class="page-title">
+
+                <h1>
+
+                    {% block page_title %}
+
+                    Dashboard
+
+                    {% endblock %}
+
+                </h1>
+
+                <p>
+
+                    {% block page_subtitle %}
+
+                    Welcome Back
+
+                    {% endblock %}
+
+                </p>
+
+            </div>
+
+            <!-- Right Side -->
+
+            <div class="topbar-right">
+
+                <!-- Date -->
+
+                <div class="date-box">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <span id="todayDate"></span>
+
+                </div>
+
+                <!-- Messages -->
+
+                {% if request.user.role == "admin" %}
+
+                <a
+                    href="{% url 'contact_list' %}"
+                    class="icon-btn">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </a>
+
+                {% endif %}
+
+                <!-- Notifications -->
+
+                <button
+                    class="icon-btn">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                </button>
+
+                <!-- Profile -->
+
+                <div class="profile-dropdown">
+
+                    <div class="profile">
+
+                        <img
+                            src="https://ui-avatars.com/api/?name={{ request.user.username }}&background=2563eb&color=ffffff"
+                            alt="Profile">
+
+                    </div>
+                                    <div class="profile-menu">
+
+                        <div class="profile-header">
+
+                            <div class="profile-avatar">
+
+                                {{ request.user.username|slice:":1"|upper }}
+
+                            </div>
+
+                            <div>
+
+                                <h4>
+
+                                    {{ request.user.username }}
+
+                                </h4>
+
+                                <span>
+
+                                    {% if request.user.role == "admin" %}
+
+                                    Administrator
+
+                                    {% else %}
+
+                                    Sales Executive
+
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="profile-links">
+
+                            {% if request.user.role == "admin" %}
+
+                            <a href="{% url 'settings' %}">
+
+                                <i class="fa-solid fa-gear"></i>
+
+                                Settings
+
+                            </a>
+
+                            {% endif %}
+
+                            <a href="{% url 'logout' %}">
+
+                                <i class="fa-solid fa-right-from-bracket"></i>
+
+                                Logout
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===========================
+                PAGE CONTENT
+        ============================ -->
+
+        <section class="page-content">
+
+            {% block dashboard_content %}
+
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+{% block js %}
+
+<script>
+
+/* ==========================================
+            TODAY DATE
+========================================== */
+
+const todayDate = document.getElementById("todayDate");
+
+if(todayDate){
+
+    const options = {
+
+        weekday:"long",
+
+        day:"numeric",
+
+        month:"long",
+
+        year:"numeric"
+
+    };
+
+    todayDate.innerHTML =
+
+    new Date().toLocaleDateString(
+
+        "en-US",
+
+        options
+
+    );
+
+}
+
+/* ==========================================
+        PROFILE DROPDOWN
+========================================== */
+
+const profile = document.querySelector(".profile");
+
+const profileMenu = document.querySelector(".profile-menu");
+
+if(profile && profileMenu){
+
+    profile.addEventListener("click",function(e){
+
+        e.stopPropagation();
+
+        profileMenu.classList.toggle("show");
+
+    });
+
+    document.addEventListener("click",function(){
+
+        profileMenu.classList.remove("show");
+
+    });
+
+}
+
+/* ==========================================
+        MOBILE SIDEBAR
+========================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+
+const sidebar = document.querySelector(".sidebar");
+
+if(menuToggle && sidebar){
+
+    menuToggle.addEventListener("click",function(){
+
+        sidebar.classList.toggle("show");
+
+    });
+
+}
+
+/* ==========================================
+        ACTIVE MENU
+========================================== */
+
+const currentUrl = window.location.pathname;
+
+document.querySelectorAll(".sidebar-menu a").forEach(link=>{
+
+    if(link.getAttribute("href")===currentUrl){
+
+        link.parentElement.classList.add("active");
+
+    }
+
+});
+
+</script>
+
+{% endblock %}
+
+</body>
+
+</html>

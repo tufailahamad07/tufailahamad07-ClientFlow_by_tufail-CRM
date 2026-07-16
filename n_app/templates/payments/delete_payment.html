@@ -1,0 +1,130 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Delete Payment | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Delete Payment
+{% endblock %}
+
+{% block page_subtitle %}
+This action cannot be undone.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="chart-card">
+
+    <div class="empty-state">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        <h3>
+
+            Delete Payment
+
+        </h3>
+
+        <p>
+
+            Are you sure you want to permanently delete this payment?
+
+        </p>
+
+    </div>
+
+    <div class="mini-card">
+
+        <p>
+
+            <strong>Project :</strong>
+
+            {{ payment.project.project_name }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+            <strong>Client :</strong>
+
+            {{ payment.project.client.client_name }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+            <strong>Amount :</strong>
+
+            ₹ {{ payment.amount }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+            <strong>Method :</strong>
+
+            {{ payment.payment_method }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+            <strong>Status :</strong>
+
+            {{ payment.status }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+            <strong>Date :</strong>
+
+            {{ payment.payment_date|date:"d M Y" }}
+
+        </p>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-buttons">
+
+            <button
+                type="submit"
+                class="btn btn-danger">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Delete Payment
+
+            </button>
+
+            <a
+                href="{% url 'payment_list' %}"
+                class="btn btn-outline">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

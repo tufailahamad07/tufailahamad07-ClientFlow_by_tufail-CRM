@@ -1,0 +1,231 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Payments | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Payments
+{% endblock %}
+
+{% block page_subtitle %}
+Manage all project payments.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="action-bar">
+
+    <form method="GET">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search project...">
+
+        </div>
+
+    </form>
+
+    <a
+        href="{% url 'add_payment' %}"
+        class="btn btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Payment
+
+    </a>
+
+</div>
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-wallet"></i>
+
+            Payment Records
+
+        </h3>
+
+        <span>
+
+            Total :
+
+            {{ payments|length }}
+
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Project</th>
+
+                    <th>Client</th>
+
+                    <th>Amount</th>
+
+                    <th>Method</th>
+
+                    <th>Status</th>
+
+                    <th>Date</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for payment in payments %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+
+                        <strong>
+
+                            {{ payment.project.project_name }}
+
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {{ payment.project.client.client_name }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ payment.amount }}
+
+                    </td>
+
+                    <td>
+
+                        {{ payment.payment_method }}
+
+                    </td>
+
+                    <td>
+
+                        {% if payment.status == "Paid" %}
+
+                        <span class="badge badge-success">
+
+                            Paid
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge badge-warning">
+
+                            Pending
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ payment.payment_date|date:"d M Y" }}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'delete_payment' payment.id %}"
+                            class="action-btn delete-btn">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="8" class="empty-row">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                        <br><br>
+
+                        No Payments Found
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+const searchInput=document.getElementById("searchInput");
+
+if(searchInput){
+
+let timer;
+
+searchInput.addEventListener("keyup",function(){
+
+clearTimeout(timer);
+
+timer=setTimeout(()=>{
+
+this.form.submit();
+
+},400);
+
+});
+
+}
+
+</script>
+
+{% endblock %}

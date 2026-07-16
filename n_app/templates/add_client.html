@@ -1,0 +1,182 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Add Client | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Add Client
+{% endblock %}
+
+{% block page_subtitle %}
+Create a new client record.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Client Information
+
+        </h3>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <!-- Client Name -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Client Name
+
+                </label>
+
+                {{ form.client_name }}
+
+            </div>
+
+            <!-- Email -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Email Address
+
+                </label>
+
+                {{ form.email }}
+
+            </div>
+
+            <!-- Phone -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Phone Number
+
+                </label>
+
+                {{ form.phone }}
+
+            </div>
+
+            <!-- Status -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Status
+
+                </label>
+
+                {{ form.status }}
+
+            </div>
+
+            {% if request.user.role == "admin" %}
+
+            <div class="input-group">
+
+                <label>
+
+                    Assign Sales Person
+
+                </label>
+
+                {{ form.assigned_to }}
+
+            </div>
+
+            {% else %}
+
+            <div class="input-group">
+
+                <label>
+
+                    Assigned Sales
+
+                </label>
+
+                <input
+
+                    type="text"
+
+                    value="{{ request.user.username }}"
+
+                    readonly>
+
+            </div>
+
+            {% endif %}
+
+            <div class="input-group">
+
+                <label>
+
+                    Created By
+
+                </label>
+
+                <input
+
+                    type="text"
+
+                    value="{{ request.user.username }}"
+
+                    readonly>
+
+            </div>
+
+        </div>
+
+        <div class="form-buttons">
+
+            <button
+
+                type="submit"
+
+                class="btn btn-primary">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Client
+
+            </button>
+
+            <a
+
+                href="{% url 'client_list' %}"
+
+                class="btn btn-outline">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

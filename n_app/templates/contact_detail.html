@@ -1,0 +1,134 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Contact Details | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Message Details
+{% endblock %}
+
+{% block page_subtitle %}
+View customer enquiry.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-envelope-open-text"></i>
+
+            Customer Message
+
+        </h3>
+
+    </div>
+
+    <div class="form-grid">
+
+        <div class="input-group">
+
+            <label>
+
+                Full Name
+
+            </label>
+
+            <input
+                type="text"
+                value="{{ contact.full_name }}"
+                readonly>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>
+
+                Email Address
+
+            </label>
+
+            <input
+                type="text"
+                value="{{ contact.email }}"
+                readonly>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>
+
+                Subject
+
+            </label>
+
+            <input
+                type="text"
+                value="{{ contact.subject }}"
+                readonly>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>
+
+                Received On
+
+            </label>
+
+            <input
+                type="text"
+                value="{{ contact.created_at|date:'d M Y - h:i A' }}"
+                readonly>
+
+        </div>
+
+    </div>
+
+    <div class="input-group mt-25">
+
+        <label>
+
+            Message
+
+        </label>
+
+        <textarea rows="8" readonly>{{ contact.message }}</textarea>
+
+    </div>
+
+    <div class="form-buttons">
+
+        <a
+            href="{% url 'contact_list' %}"
+            class="btn btn-outline">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back
+
+        </a>
+
+        <a
+            href="{% url 'delete_contact' contact.id %}"
+            class="btn btn-danger">
+
+            <i class="fa-solid fa-trash"></i>
+
+            Delete Message
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

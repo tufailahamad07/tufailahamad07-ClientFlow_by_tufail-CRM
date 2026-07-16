@@ -1,0 +1,408 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+Contact | ClientFlow CRM
+{% endblock %}
+
+{% block css %}
+
+<link
+rel="stylesheet"
+href="{% static 'css/contact.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="contact-hero">
+
+    <div class="contact-container">
+
+        <!-- LEFT -->
+
+        <div class="contact-left">
+
+            <span class="section-tag">
+
+                CONTACT US
+
+            </span>
+
+            <h1>
+
+                Let's Build Something Amazing Together
+
+            </h1>
+
+            <p>
+
+                Have questions about ClientFlow CRM?
+
+                We'd love to hear from you.
+
+                Send us a message and our team will get back to you shortly.
+
+            </p>
+
+            <div class="contact-info">
+
+                <div class="info-card">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+
+                        <h4>
+
+                            Office
+
+                        </h4>
+
+                        <p>
+
+                            Indore, Madhya Pradesh, India
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <div>
+
+                        <h4>
+
+                            Email
+
+                        </h4>
+
+                        <p>
+
+                            support@clientflow.com
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <div>
+
+                        <h4>
+
+                            Phone
+
+                        </h4>
+
+                        <p>
+
+                            +91 98765 43210
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="contact-right">
+
+            <div class="contact-card">
+
+                <h2>
+
+                    Send Message
+
+                </h2>
+
+                <p class="form-subtitle">
+
+                    We'll respond within 24 hours.
+
+                </p>
+
+                {% if messages %}
+
+                {% for message in messages %}
+
+                <div class="success-message">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>
+
+                        {{ message }}
+
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+                {% endif %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                                        <div class="input-group">
+
+                        <label>
+
+                            Full Name
+
+                        </label>
+
+                        {{ form.full_name }}
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>
+
+                            Email Address
+
+                        </label>
+
+                        {{ form.email }}
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>
+
+                            Subject
+
+                        </label>
+
+                        {{ form.subject }}
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>
+
+                            Message
+
+                        </label>
+
+                        {{ form.message }}
+
+                    </div>
+
+                    <button type="submit">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Send Message
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= MAP ================= -->
+
+<section class="map-section">
+
+    <div class="map-container">
+
+        <iframe
+
+            src="https://www.google.com/maps?q=Indore&output=embed"
+
+            loading="lazy"
+
+            allowfullscreen>
+
+        </iframe>
+
+    </div>
+
+</section>
+
+<!-- ================= FAQ ================= -->
+
+<section class="faq">
+
+    <div class="section-header">
+
+        <span>
+
+            FAQ
+
+        </span>
+
+        <h2>
+
+            Frequently Asked Questions
+
+        </h2>
+
+    </div>
+
+    <div class="faq-grid">
+
+                <div class="faq-card">
+
+            <h3>
+
+                Is ClientFlow CRM free?
+
+            </h3>
+
+            <p>
+
+                Yes. ClientFlow CRM is developed as a customizable CRM solution
+                for learning, business management and portfolio projects.
+
+            </p>
+
+        </div>
+
+        <div class="faq-card">
+
+            <h3>
+
+                Can I manage multiple clients?
+
+            </h3>
+
+            <p>
+
+                Yes. You can manage unlimited clients, projects and payments
+                from one centralized dashboard.
+
+            </p>
+
+        </div>
+
+        <div class="faq-card">
+
+            <h3>
+
+                Does it support role-based login?
+
+            </h3>
+
+            <p>
+
+                Yes. Separate dashboards and permissions are available for
+                Admin and Sales users.
+
+            </p>
+
+        </div>
+
+        <div class="faq-card">
+
+            <h3>
+
+                Can Sales users create clients?
+
+            </h3>
+
+            <p>
+
+                Yes. Sales users can create and manage their own assigned
+                clients based on their permissions.
+
+            </p>
+
+        </div>
+
+        <div class="faq-card">
+
+            <h3>
+
+                Does ClientFlow track payments?
+
+            </h3>
+
+            <p>
+
+                Yes. You can record payments, monitor pending balances and
+                track project revenue.
+
+            </p>
+
+        </div>
+
+        <div class="faq-card">
+
+            <h3>
+
+                Is my business data secure?
+
+            </h3>
+
+            <p>
+
+                Yes. ClientFlow uses authentication and role-based access
+                control to help keep your business data protected.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CTA ================= -->
+
+<section class="contact-cta">
+
+    <h2>
+
+        Ready to Grow Your Business?
+
+    </h2>
+
+    <p>
+
+        Join ClientFlow CRM today and manage clients, projects and payments
+        from one powerful dashboard.
+
+    </p>
+
+    <a
+
+        href="{% url 'signup' %}"
+
+        class="btn-primary">
+
+        Create Free Account
+
+    </a>
+
+</section>
+
+{% endblock %}

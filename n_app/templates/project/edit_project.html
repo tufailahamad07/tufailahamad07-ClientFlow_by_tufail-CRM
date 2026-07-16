@@ -1,0 +1,183 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Edit Project | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Edit Project
+{% endblock %}
+
+{% block page_subtitle %}
+Update project details.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-pen-to-square"></i>
+
+            Edit Project
+
+        </h3>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <!-- Project Name -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Project Name
+
+                </label>
+
+                {{ form.project_name }}
+
+            </div>
+
+            <!-- Client -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Client
+
+                </label>
+
+                {{ form.client }}
+
+            </div>
+
+            <!-- Package -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Package Amount
+
+                </label>
+
+                {{ form.package_amount }}
+
+            </div>
+
+            <!-- Status -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Status
+
+                </label>
+
+                {{ form.status }}
+
+            </div>
+
+            <!-- Start Date -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Start Date
+
+                </label>
+
+                {{ form.start_date }}
+
+            </div>
+
+            <!-- Deadline -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Deadline
+
+                </label>
+
+                {{ form.deadline }}
+
+            </div>
+
+            <!-- Created By -->
+
+            <div class="input-group">
+
+                <label>
+
+                    Created By
+
+                </label>
+
+                <input
+                    type="text"
+                    value="{{ project.created_by.username }}"
+                    readonly>
+
+            </div>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="input-group mt-25">
+
+            <label>
+
+                Project Description
+
+            </label>
+
+            {{ form.description }}
+
+        </div>
+
+        <div class="form-buttons">
+
+            <button
+                type="submit"
+                class="btn btn-success">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Update Project
+
+            </button>
+
+            <a
+                href="{% url 'project_list' %}"
+                class="btn btn-outline">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

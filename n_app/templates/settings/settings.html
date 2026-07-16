@@ -1,0 +1,388 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Settings | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Settings
+{% endblock %}
+
+{% block page_subtitle %}
+Manage CRM users and system settings.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<!-- ==========================================
+                HEADER
+========================================== -->
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-gear"></i>
+
+            System Settings
+
+        </h3>
+
+    </div>
+
+    <div class="settings-header">
+
+        <div>
+
+            <h2>
+
+                Account Management
+
+            </h2>
+
+            <p>
+
+                Create and manage administrator and sales accounts securely.
+
+            </p>
+
+        </div>
+
+        <div class="settings-icon-large">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+                SETTINGS GRID
+========================================== -->
+
+<div class="dashboard-grid">
+
+    <!-- Sales -->
+
+    <div class="chart-card">
+
+        <div class="feature-icon blue">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+        </div>
+
+        <h3>
+
+            Sales Account
+
+        </h3>
+
+        <p>
+
+            Create a new Sales Executive account to access the Sales Dashboard
+            and manage assigned clients.
+
+        </p>
+
+        <ul class="feature-list">
+
+            <li>
+
+                <i class="fa-solid fa-check"></i>
+
+                Client Management
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-check"></i>
+
+                Project Tracking
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-check"></i>
+
+                Payment Access
+
+            </li>
+
+        </ul>
+
+        <a
+
+            href="{% url 'signup' %}?role=sales"
+
+            class="btn btn-primary">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Create Sales
+
+        </a>
+
+    </div>
+
+    <!-- Admin -->
+
+    <div class="chart-card">
+
+        <div class="feature-icon purple">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+        </div>
+
+        <h3>
+
+            Administrator
+
+        </h3>
+
+        <p>
+
+            Create another administrator with full access to every module in
+            ClientFlow CRM.
+
+        </p>
+
+        <ul class="feature-list">
+
+            <li>
+
+                <i class="fa-solid fa-check"></i>
+
+                Full Dashboard
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-check"></i>
+
+                User Management
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-check"></i>
+
+                System Control
+
+            </li>
+
+        </ul>
+
+        <a
+
+            href="{% url 'signup' %}?role=admin"
+
+            class="btn btn-success">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            Create Admin
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+                SECURITY
+========================================== -->
+
+<div class="dashboard-grid">
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Security Features
+
+            </h3>
+
+        </div>
+
+        <div class="mini-card">
+
+            <div class="status-box">
+
+                <div class="status-left">
+
+                    <div class="status-icon bg-blue">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                    </div>
+
+                    <div class="status-text">
+
+                        <h4>
+
+                            Secure Login
+
+                        </h4>
+
+                        <p>
+
+                            Passwords are encrypted and securely stored.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="status-box">
+
+                <div class="status-left">
+
+                    <div class="status-icon bg-green">
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                    </div>
+
+                    <div class="status-text">
+
+                        <h4>
+
+                            Role Based Access
+
+                        </h4>
+
+                        <p>
+
+                            Admin and Sales users have separate permissions.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <div class="status-box">
+
+                <div class="status-left">
+
+                    <div class="status-icon bg-orange">
+
+                        <i class="fa-solid fa-database"></i>
+
+                    </div>
+
+                    <div class="status-text">
+
+                        <h4>
+
+                            Protected Database
+
+                        </h4>
+
+                        <p>
+
+                            Client and project information is safely stored.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                Quick Tips
+
+            </h3>
+
+        </div>
+
+        <div class="mini-card">
+
+            <ul class="feature-list">
+
+                <li>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Multiple administrators supported
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Unlimited sales accounts
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Role based dashboards
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Secure authentication
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Centralized CRM management
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

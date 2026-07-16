@@ -1,0 +1,47 @@
+{% load static %}
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+
+        <a href="{% url 'landing' %}" class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <span>ClientFlow CRM</span>
+
+        </a>
+
+        <!-- Navigation -->
+
+        <nav class="nav-links">
+
+            <a href="{% url 'landing' %}">Home</a>
+
+            <a href="{% url 'landing' %}#features">Features</a>
+
+            <a href="{% url 'about' %}">About</a>
+
+            <a href="{% url 'contact' %}">Contact</a>
+
+        </nav>
+
+        <!-- Login Button -->
+
+        <div class="nav-btn">
+
+            <a href="{% url 'login' %}" class="login-btn">
+
+                Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>

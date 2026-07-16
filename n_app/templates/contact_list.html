@@ -1,0 +1,251 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Contact Messages | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Contact Messages
+{% endblock %}
+
+{% block page_subtitle %}
+Manage customer enquiries and support messages.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<!-- ======================================
+            TOOLBAR
+======================================= -->
+
+<div class="action-bar">
+
+    <form method="GET">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search by name, email or subject">
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ======================================
+            MESSAGE TABLE
+======================================= -->
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-envelope"></i>
+
+            Customer Messages
+
+        </h3>
+
+        <span>
+
+            Total :
+
+            {{ contacts|length }}
+
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Subject</th>
+
+                    <th>Date</th>
+
+                    <th>Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for contact in contacts %}
+
+                <tr>
+
+                    <td>
+
+                        {{ forloop.counter }}
+
+                    </td>
+
+                    <td>
+
+                        <div class="client-info">
+
+                            <div class="client-avatar">
+
+                                {{ contact.full_name|slice:":1"|upper }}
+
+                            </div>
+
+                            <strong>
+
+                                {{ contact.full_name }}
+
+                            </strong>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        {{ contact.email }}
+
+                    </td>
+
+                    <td>
+
+                        {{ contact.subject }}
+
+                    </td>
+
+                    <td>
+
+                        {{ contact.created_at|date:"d M Y" }}
+
+                    </td>
+
+                    <td>
+
+                        {% if contact.is_read %}
+
+                        <span class="badge badge-success">
+
+                            Read
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge badge-warning">
+
+                            New
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a
+
+                            href="{% url 'contact_detail' contact.id %}"
+
+                            class="action-btn edit-btn"
+
+                            title="View">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </a>
+
+                        <a
+
+                            href="{% url 'delete_contact' contact.id %}"
+
+                            class="action-btn delete-btn"
+
+                            title="Delete">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7" class="empty-row">
+
+                        <i class="fa-solid fa-envelope-open-text"></i>
+
+                        <br><br>
+
+                        No Messages Found
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+const searchInput=document.getElementById("searchInput");
+
+if(searchInput){
+
+let timer;
+
+searchInput.addEventListener("keyup",function(){
+
+clearTimeout(timer);
+
+timer=setTimeout(()=>{
+
+this.form.submit();
+
+},400);
+
+});
+
+}
+
+</script>
+
+{% endblock %}

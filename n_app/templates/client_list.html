@@ -1,0 +1,332 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+Clients | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Clients
+{% endblock %}
+
+{% block page_subtitle %}
+Manage all your business clients from one place.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<!-- ==========================================
+            PAGE TOOLBAR
+========================================== -->
+
+<div class="action-bar">
+
+    <form method="GET">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search client by name, email or phone">
+
+        </div>
+
+    </form>
+
+    <a
+        href="{% url 'add_client' %}"
+        class="btn btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Client
+
+    </a>
+
+</div>
+
+<!-- ==========================================
+            CLIENT TABLE
+========================================== -->
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-users"></i>
+
+            Client Directory
+
+        </h3>
+
+        <span>
+
+            Total :
+            {{ clients.paginator.count|default:clients|length }}
+
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Client</th>
+
+                    <th>Email</th>
+
+                    <th>Phone</th>
+
+                    <th>Status</th>
+
+                    <th>Sales Person</th>
+
+                    <th style="text-align:center">
+
+                        Actions
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for client in clients %}
+
+                <tr>
+
+                    <td>
+
+                        {{ forloop.counter }}
+
+                    </td>
+
+                    <td>
+
+                        <div class="client-info">
+
+                            <div class="client-avatar">
+
+                                {{ client.client_name|slice:":1"|upper }}
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+
+                                    {{ client.client_name }}
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        {{ client.email }}
+
+                    </td>
+
+                    <td>
+
+                        {{ client.phone }}
+
+                    </td>
+
+                    <td>
+                        {% if client.status == "Won" %}
+
+                        <span class="badge badge-success">
+
+                            Won
+
+                        </span>
+
+                        {% elif client.status == "Lost" %}
+
+                        <span class="badge badge-danger">
+
+                            Lost
+
+                        </span>
+
+                        {% elif client.status == "New" %}
+
+                        <span class="badge badge-primary">
+
+                            New
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge badge-warning">
+
+                            {{ client.status }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ client.assigned_to|default:"-" }}
+
+                    </td>
+
+                    <td style="text-align:center;">
+
+                        <a
+
+                            href="{% url 'edit_client' client.id %}"
+
+                            class="action-btn edit-btn"
+
+                            title="Edit">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </a>
+
+                        <a
+
+                            href="{% url 'delete_client' client.id %}"
+
+                            class="action-btn delete-btn"
+
+                            title="Delete">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7" class="empty-row">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <br><br>
+
+                        No Clients Found
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- ==========================================
+                PAGINATION
+========================================== -->
+
+{% if clients.has_other_pages %}
+
+<div class="pagination">
+
+    {% if clients.has_previous %}
+
+    <a href="?page=1&search={{ search }}">
+
+        <i class="fa-solid fa-angles-left"></i>
+
+    </a>
+
+    <a href="?page={{ clients.previous_page_number }}&search={{ search }}">
+
+        <i class="fa-solid fa-angle-left"></i>
+
+    </a>
+
+    {% endif %}
+
+    <span class="active">
+
+        {{ clients.number }}
+
+    </span>
+
+    {% if clients.has_next %}
+
+    <a href="?page={{ clients.next_page_number }}&search={{ search }}">
+
+        <i class="fa-solid fa-angle-right"></i>
+
+    </a>
+
+    <a href="?page={{ clients.paginator.num_pages }}&search={{ search }}">
+
+        <i class="fa-solid fa-angles-right"></i>
+
+    </a>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+const searchInput=document.getElementById("searchInput");
+
+if(searchInput){
+
+let timer;
+
+searchInput.addEventListener("keyup",function(){
+
+clearTimeout(timer);
+
+timer=setTimeout(()=>{
+
+this.form.submit();
+
+},400);
+
+});
+
+}
+
+</script>
+
+{% endblock %}

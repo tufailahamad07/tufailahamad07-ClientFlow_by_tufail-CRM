@@ -1,0 +1,143 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}
+Edit Client | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Edit Client
+{% endblock %}
+
+{% block page_subtitle %}
+Update client information.
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="form-card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="input-group">
+
+                <label>
+
+                    Client Name
+
+                </label>
+
+                {{ form.client_name }}
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+
+                    Email Address
+
+                </label>
+
+                {{ form.email }}
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+
+                    Phone Number
+
+                </label>
+
+                {{ form.phone }}
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+
+                    Status
+
+                </label>
+
+                {{ form.status }}
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+
+                    Assign Sales Person
+
+                </label>
+
+                {{ form.assigned_to }}
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+
+                    Created By
+
+                </label>
+
+                <input
+                    type="text"
+                    value="{{ client.created_by }}"
+                    readonly>
+
+            </div>
+
+        </div>
+
+        <div class="input-group" style="margin-top:25px;">
+
+            <label>
+
+                Client Notes
+
+            </label>
+
+            <textarea
+                placeholder="Write notes here..."
+                rows="5"></textarea>
+
+        </div>
+
+        <div class="form-buttons">
+
+            <button
+                type="submit"
+                class="save-btn">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                Update Client
+
+            </button>
+
+            <a
+                href="{% url 'client_list' %}"
+                class="cancel-btn">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

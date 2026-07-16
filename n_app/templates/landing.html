@@ -1,0 +1,492 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}ClientFlow CRM{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="blur blur1"></div>
+
+    <div class="blur blur2"></div>
+
+    <div class="blur blur3"></div>
+
+    <div class="hero-container">
+
+        <div class="hero-left">
+
+            <span class="hero-tag">
+                🚀 Smart CRM Platform
+            </span>
+
+            <h1>
+
+                Grow Your Business With
+                <span>ClientFlow CRM</span>
+
+            </h1>
+
+            <p>
+
+                Manage clients, projects, sales and payments
+                from one modern dashboard.
+
+            </p>
+            
+
+            <div class="hero-btn">
+
+                <a href="{% url 'login' %}" class="btn-primary">
+                    Login
+                </a>
+
+                <a href="#features" class="btn-secondary">
+                    Explore
+                </a>
+            
+            </div>
+            <div class="hero-stats">
+
+    <div class="stat-card">
+
+        <h3>500+</h3>
+
+        <p>Clients</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>120+</h3>
+
+        <p>Projects</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>98%</h3>
+
+        <p>Success Rate</p>
+
+    </div>
+
+</div>
+            
+
+        </div>
+
+        <div class="hero-right">
+
+            <img src="{% static 'images/hero-dashboard.png' %}" alt="CRM">
+
+        </div>
+        
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features" id="features">
+
+    <div class="section-header">
+
+        <span>OUR FEATURES</span>
+
+        <h2>Everything You Need To Manage Your Business</h2>
+
+        <p>
+
+            Powerful CRM modules that help you manage clients,
+            projects, sales and payments effortlessly.
+
+        </p>
+
+    </div>
+
+    <div class="features-grid">
+
+        <!-- Card 1 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <h3>Client Management</h3>
+
+            <p>
+
+                Add, edit and manage all your clients from a single dashboard.
+
+            </p>
+
+        </div>
+
+        <!-- Card 2 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-wallet"></i>
+
+            </div>
+
+            <h3>Payment Tracking</h3>
+
+            <p>
+
+                Track advance, remaining payments and payment history.
+
+            </p>
+
+        </div>
+
+        <!-- Card 3 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+            </div>
+
+            <h3>Analytics Dashboard</h3>
+
+            <p>
+
+                Visual reports with charts, KPIs and business insights.
+
+            </p>
+
+        </div>
+
+        <!-- Card 4 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <h3>Role Authentication</h3>
+
+            <p>
+
+                Secure Admin and Sales Person login with permissions.
+
+            </p>
+
+        </div>
+
+        <!-- Card 5 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+            </div>
+
+            <h3>Project Management</h3>
+
+            <p>
+
+                Track project progress, deadlines and current status.
+
+            </p>
+
+        </div>
+
+        <!-- Card 6 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-bell"></i>
+
+            </div>
+
+            <h3>Notifications</h3>
+
+            <p>
+
+                Get reminders for deadlines and pending follow-ups.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHY US ================= -->
+
+<section class="why-us">
+
+    <div class="why-container">
+
+        <div class="why-left">
+
+            <span class="section-tag">
+
+                WHY CLIENTFLOW
+
+            </span>
+
+            <h2>
+
+                A CRM Built For
+                Growing Businesses
+
+            </h2>
+
+            <p>
+
+                ClientFlow CRM helps businesses organize clients,
+                projects, sales and payments with a simple,
+                modern and powerful interface.
+
+            </p>
+
+            <div class="why-list">
+
+                <div class="why-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>Role Based Authentication</span>
+
+                </div>
+
+                <div class="why-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>Client & Payment Tracking</span>
+
+                </div>
+
+                <div class="why-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>Beautiful Dashboard</span>
+
+                </div>
+
+                <div class="why-item">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>Fast & Secure</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="why-right">
+
+            <div class="why-card">
+
+                <div class="why-box">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <h3>500+</h3>
+
+                    <p>Clients</p>
+
+                </div>
+
+                <div class="why-box">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h3>98%</h3>
+
+                    <p>Growth</p>
+
+                </div>
+
+                <div class="why-box">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <h3>₹12L+</h3>
+
+                    <p>Payments</p>
+
+                </div>
+
+                <div class="why-box">
+
+                    <i class="fa-solid fa-user-check"></i>
+
+                    <h3>25+</h3>
+
+                    <p>Employees</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= DASHBOARD PREVIEW ================= -->
+
+<section class="dashboard-preview">
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-left">
+
+            <span class="section-tag">
+
+                LIVE DASHBOARD
+
+            </span>
+
+            <h2>
+
+                Everything You Need
+                In One Dashboard
+
+            </h2>
+
+            <p>
+
+                Monitor clients, payments, sales and projects
+                from one beautiful dashboard designed for
+                maximum productivity.
+
+            </p>
+
+            <div class="dashboard-list">
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Real Time Analytics
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Client Management
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Payment Tracking
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Sales Performance
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-right">
+
+            <img src="{% static 'images/about-dashboard.png' %}"
+                 alt="Dashboard">
+
+        </div>
+
+    </div>
+
+</section>
+<!-- CTA -->
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <div class="cta-container">
+
+        <span class="section-tag">
+
+            START TODAY
+
+        </span>
+
+        <h2>
+
+            Ready To Transform
+            Your Business?
+
+        </h2>
+
+        <p>
+
+            Join thousands of businesses using ClientFlow CRM
+            to manage clients, projects and payments effortlessly.
+
+        </p>
+
+        <div class="cta-buttons">
+
+            <a href="{% url 'login' %}" class="btn-primary">
+
+                Get Started
+
+            </a>
+
+            <a href="#features" class="btn-secondary">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    
+
+{% endblock %}

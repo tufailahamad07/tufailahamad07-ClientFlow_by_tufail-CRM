@@ -1,0 +1,677 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}
+Dashboard | ClientFlow CRM
+{% endblock %}
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+{% block page_subtitle %}
+Business Overview
+{% endblock %}
+
+{% block dashboard_content %}
+
+<!-- ================= KPI Cards ================= -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div>
+            <h3>{{ total_clients|default:0 }}</h3>
+            <span>Total Clients</span>
+        </div>
+        <i class="fa-solid fa-users"></i>
+    </div>
+
+    <div class="stat-card">
+        <div>
+            <h3>{{ total_projects|default:0 }}</h3>
+            <span>Total Projects</span>
+        </div>
+        <i class="fa-solid fa-folder-open"></i>
+    </div>
+
+    <div class="stat-card">
+        <div>
+            <h3>{{ total_payments|default:0 }}</h3>
+            <span>Payments</span>
+        </div>
+        <i class="fa-solid fa-wallet"></i>
+    </div>
+
+    <div class="stat-card">
+        <div>
+            <h3>₹ {{ total_revenue|default:0 }}</h3>
+            <span>Total Revenue</span>
+        </div>
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+    </div>
+</div>
+
+<!-- ================= CHART SECTION ================= -->
+<div class="dashboard-grid">
+    <div class="chart-card">
+        <div class="card-header">
+            <h3>Revenue Overview</h3>
+        </div>
+        <canvas id="revenueChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <div class="card-header">
+            <h3>Project Status</h3>
+        </div>
+        <canvas id="statusChart"></canvas>
+    </div>
+</div>
+
+<!-- ================= RECENT CLIENTS ================= -->
+<div class="table-card">
+    <div class="card-header">
+        <h3>Recent Clients</h3>
+        <a href="{% url 'client_list' %}">View All</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Client</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for client in recent_clients %}
+            <tr>
+                <td>
+                    <div class="client-info">
+                        <div class="client-avatar">
+                            {{ client.client_name|slice:":1"|upper }}
+                        </div>
+                        <div>
+                            <strong>{{ client.client_name }}</strong>
+                        </div>
+                    </div>
+                </td>
+                <td>{{ client.email }}</td>
+                <td>
+                    {% if client.status == "New" %}
+                    <span class="status progress">{{ client.status }}</span>
+                    {% elif client.status == "Won" %}
+                    <span class="status completed">{{ client.status }}</span>
+                    {% elif client.status == "Lost" %}
+                    <span class="status lost">{{ client.status }}</span>
+                    {% else %}
+                    <span class="status pending">{{ client.status }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ client.assigned_to }}</td>
+                <td>{{ client.created_at|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="empty-row">No Clients Found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<!-- ================= UPCOMING DEADLINES ================= -->
+
+<div class="table-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            Upcoming Deadlines
+
+        </h3>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Project</th>
+
+                <th>Client</th>
+
+                <th>Deadline</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for project in upcoming_projects %}
+
+            <tr>
+
+                <td>
+
+                    {{ project.project_name }}
+
+                </td>
+
+                <td>
+
+                    {{ project.client.client_name }}
+
+                </td>
+
+                <td>
+
+                    {{ project.deadline|date:"d M Y" }}
+
+                </td>
+
+                <td>
+
+                    {% if project.status == "Completed" %}
+
+                    <span class="status completed">
+
+                        Completed
+
+                    </span>
+
+                    {% elif project.status == "Running" %}
+
+                    <span class="status progress">
+
+                        Running
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="status pending">
+
+                        Pending
+
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="4">
+
+                    No Upcoming Projects
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+<!-- ================= BUSINESS OVERVIEW ================= -->
+
+<div class="stats-grid" style="margin-top:25px;">
+
+    <div class="stat-card">
+
+        <div>
+
+            <h3>
+
+                {{ running_projects }}
+
+            </h3>
+
+            <span>
+
+                Running Projects
+
+            </span>
+
+        </div>
+
+        <i class="fa-solid fa-spinner"></i>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div>
+
+            <h3>
+
+                {{ completed_projects }}
+
+            </h3>
+
+            <span>
+
+                Completed Projects
+
+            </span>
+
+        </div>
+
+        <i class="fa-solid fa-circle-check"></i>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div>
+
+            <h3>
+
+                {{ cancelled_projects }}
+
+            </h3>
+
+            <span>
+
+                Cancelled Projects
+
+            </span>
+
+        </div>
+
+        <i class="fa-solid fa-ban"></i>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div>
+
+            <h3>
+
+                {{ pending_payments }}
+
+            </h3>
+
+            <span>
+
+                Pending Payments
+
+            </span>
+
+        </div>
+
+        <i class="fa-solid fa-clock"></i>
+
+    </div>
+
+</div>
+
+<!-- ================= RECENT ACTIVITY ================= -->
+
+<div class="dashboard-grid">
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                Recent Projects
+
+            </h3>
+
+        </div>
+
+        <div class="activity-list">
+
+            {% for project in recent_projects %}
+
+            <div class="activity-item">
+
+                <div class="activity-icon blue">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                </div>
+
+                <div class="activity-content">
+
+                    <h4>
+
+                        {{ project.project_name }}
+
+                    </h4>
+
+                    <p>
+
+                        Client :
+
+                        {{ project.client.client_name }}
+
+                    </p>
+
+                    <small>
+
+                        {{ project.created_at|date:"d M Y" }}
+
+                    </small>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p>
+
+                No Projects Found
+
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>
+
+                Latest Messages
+
+            </h3>
+
+        </div>
+
+        <div class="activity-list">
+
+            {% for message in recent_messages %}
+
+            <div class="activity-item">
+
+                <div class="activity-icon purple">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </div>
+
+                <div class="activity-content">
+
+                    <h4>
+
+                        {{ message.full_name }}
+
+                    </h4>
+
+                    <p>
+
+                        {{ message.subject }}
+
+                    </p>
+
+                    <small>
+
+                        {{ message.created_at|date:"d M Y" }}
+
+                    </small>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p>
+
+                No Messages Found
+
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= QUICK ACTIONS ================= -->
+
+<div class="chart-card">
+
+    <div class="card-header">
+
+        <h3>
+
+            Quick Actions
+
+        </h3>
+
+    </div>
+
+    <div class="quick-grid">
+
+        <a href="{% url 'add_client' %}" class="quick-box">
+
+            <div class="quick-icon blue">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+            </div>
+
+            <div>
+
+                <h4>
+
+                    Add Client
+
+                </h4>
+
+                <p>
+
+                    Create a new client.
+
+                </p>
+
+            </div>
+
+        </a>
+
+        <a href="{% url 'add_project' %}" class="quick-box">
+
+            <div class="quick-icon green">
+
+                <i class="fa-solid fa-folder-plus"></i>
+
+            </div>
+
+            <div>
+
+                <h4>
+
+                    Add Project
+
+                </h4>
+
+                <p>
+
+                    Create a new project.
+
+                </p>
+
+            </div>
+
+        </a>
+
+        <a href="{% url 'add_payment' %}" class="quick-box">
+
+            <div class="quick-icon orange">
+
+                <i class="fa-solid fa-money-bill-wave"></i>
+
+            </div>
+
+            <div>
+
+                <h4>
+
+                    Add Payment
+
+                </h4>
+
+                <p>
+
+                    Record payment.
+
+                </p>
+
+            </div>
+
+        </a>
+
+        <a href="{% url 'contact_list' %}" class="quick-box">
+
+            <div class="quick-icon purple">
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </div>
+
+            <div>
+
+                <h4>
+
+                    Messages
+
+                </h4>
+
+                <p>
+
+                    View customer enquiries.
+
+                </p>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+
+    <div class="chart-card">
+        <div class="card-header">
+            <h3>Sales Team</h3>
+        </div>
+        <div class="team-list">
+            <div class="team-item">
+                <img src="https://ui-avatars.com/api/?name=Ajay&background=2563eb&color=fff" alt="Ajay">
+                <div>
+                    <h4>Ajay</h4>
+                    <span>Sales Executive</span>
+                </div>
+            </div>
+            <div class="team-item">
+                <img src="https://ui-avatars.com/api/?name=Rahul&background=16a34a&color=fff" alt="Rahul">
+                <div>
+                    <h4>Rahul</h4>
+                    <span>Sales Executive</span>
+                </div>
+            </div>
+            <div class="team-item">
+                <img src="https://ui-avatars.com/api/?name=Aman&background=ea580c&color=fff" alt="Aman">
+                <div>
+                    <h4>Aman</h4>
+                    <span>Sales Executive</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Safely parse Django template context variables or default to 0 to avoid breaking JS engine
+const totalRevenue = Number("{{ total_revenue|default:0 }}");
+const runningProjects = Number("{{ running_projects|default:0 }}");
+const completedProjects = Number("{{ completed_projects|default:0 }}");
+const pendingProjects = Number("{{ pending_projects|default:0 }}");
+
+const revenue = new Chart(
+    document.getElementById("revenueChart"),
+    {
+        type: "bar",
+        data: {
+            labels: ["Total Revenue"],
+            datasets: [{
+                label: "Revenue (₹)",
+                data: [totalRevenue],
+                backgroundColor: "#2563eb"
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '₹' + value.toLocaleString('en-IN');
+                        }
+                    }
+                }
+            }
+        }
+    }
+);
+
+const statusChart = new Chart(
+    document.getElementById("statusChart"),
+    {
+        type: "doughnut",
+        data: {
+            labels: ["Running", "Completed", "Pending"],
+            datasets: [{
+                data: [runningProjects, completedProjects, pendingProjects],
+                backgroundColor: ["#3b82f6", "#22c55e", "#f59e0b"]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    }
+);
+</script>
+{% endblock %}
