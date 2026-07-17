@@ -622,36 +622,73 @@ const pendingProjects = Number("{{ pending_projects|default:0 }}");
 const revenue = new Chart(
     document.getElementById("revenueChart"),
     {
-        type: "bar",
-        data: {
-            labels: ["Total Revenue"],
-            datasets: [{
-                label: "Revenue (₹)",
-                data: [totalRevenue],
-                backgroundColor: "#2563eb"
-            }]
-        },
+        
+        // type: "line",
+        // data: {
+        //     labels: JSON.parse('{{ month_labels|escapejs }}'),
+        //     datasets: [{
+        //         label: "Revenue (₹)",
+        //         data: JSON.parse('{{ revenue_data|escapejs }}'),
+
+        //         borderColor: "#2563eb",
+        //         backgroundColor: "rgba(37,99,235,0.15)",
+
+        //         fill: true,
+        //         tension: 0.4,
+
+        //         pointRadius: 5,
+        //         pointHoverRadius: 8,
+        //         pointBackgroundColor: "#2563eb",
+        //         pointBorderColor: "#ffffff",
+        //         pointBorderWidth: 2,
+
+        //         borderWidth: 3
+        //     }]
+        // },
+        
+        type: "line",
+
+data: {
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    datasets: [{
+        label: "Revenue",
+        data: [12000, 18000, 15000, 25000, 32000, 28000],
+        borderColor: "#2563eb",
+        backgroundColor: "rgba(37,99,235,0.15)",
+        fill: true,
+        tension: 0.4,
+        pointRadius: 5
+    }]
+},
+
         options: {
             responsive: true,
+
             plugins: {
                 legend: {
                     display: false
                 }
             },
+
             scales: {
                 y: {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return '₹' + value.toLocaleString('en-IN');
+                            return "₹" + value.toLocaleString("en-IN");
                         }
+                    }
+                },
+
+                x: {
+                    grid: {
+                        display: false
                     }
                 }
             }
         }
     }
 );
-
 const statusChart = new Chart(
     document.getElementById("statusChart"),
     {

@@ -7,6 +7,9 @@ from django.db.models import Sum, Q
 from django.core.paginator import Paginator
 from django.utils import timezone
 from functools import wraps
+from django.db.models.functions import TruncMonth
+from calendar import month_abbr
+import json
 
 from .models import (
     User,
@@ -398,198 +401,104 @@ def admin_dashboard(request):
     total_contacts = Contact.objects.count()
 
     total_revenue = Payment.objects.filter(
-
         status="Paid"
-
     ).aggregate(
-
         total=Sum("amount")
-
     )["total"] or 0
 
+    # Monthly Revenue
+    monthly_revenue = (
+        Payment.objects.filter(status="Paid")
+        .annotate(month=TruncMonth("payment_date"))
+        .values("month")
+        .annotate(total=Sum("amount"))
+        .order_by("month")
+    )
+
+    month_labels = []
+    revenue_data = []
+
+    for item in monthly_revenue:
+        month_labels.append(month_abbr[item["month"].month])
+        revenue_data.append(float(item["total"]))
+
     running_projects = Project.objects.filter(
-
         status="Running"
-
     ).count()
 
     completed_projects = Project.objects.filter(
-
         status="Completed"
-
     ).count()
 
     pending_projects = Project.objects.filter(
-
         status="Pending"
-
     ).count()
 
     cancelled_projects = Project.objects.filter(
-
         status="Cancelled"
-
     ).count()
 
     pending_payments = Payment.objects.filter(
-
         status="Pending"
-
     ).count()
 
     recent_clients = Client.objects.order_by(
-
         "-created_at"
-
     )[:5]
 
     recent_projects = Project.objects.select_related(
-
         "client"
-
     ).order_by(
-
         "-created_at"
-
     )[:5]
 
     recent_payments = Payment.objects.select_related(
-
         "project"
-
     ).order_by(
-
         "-payment_date"
-
     )[:5]
 
     recent_messages = Contact.objects.order_by(
-
         "-created_at"
-
     )[:5]
 
     today = timezone.now().date()
 
     upcoming_projects = Project.objects.filter(
-
         deadline__gte=today
-
     ).order_by(
-
         "deadline"
-
     )[:5]
 
     context = {
-
         "total_clients": total_clients,
-
         "total_projects": total_projects,
-
         "total_payments": total_payments,
-
         "total_contacts": total_contacts,
-
         "total_revenue": total_revenue,
 
+        "month_labels": json.dumps(month_labels),
+        "revenue_data": json.dumps(revenue_data),
+
         "running_projects": running_projects,
-
         "completed_projects": completed_projects,
-
         "pending_projects": pending_projects,
-
         "cancelled_projects": cancelled_projects,
-
         "pending_payments": pending_payments,
-
         "recent_clients": recent_clients,
-
         "recent_projects": recent_projects,
-
         "recent_payments": recent_payments,
-
         "recent_messages": recent_messages,
-
         "upcoming_projects": upcoming_projects,
-
     }
 
     return render(
-
         request,
-
         "admin_dashboard.html",
-
         context
-
     )
 
-
 from django.db.models import Count
-
-
-
-# def sales_dashboard(request):
-
-#     # total_clients = Client.objects.filter(
-#     #     assigned_to=request.user
-#     # ).count()
-#     total_clients = Client.objects.count()
-
-#     running_projects = Project.objects.filter(
-#         # created_by=request.user,
-#         status="Running"
-#     ).count()
-
-#     completed_projects = Project.objects.filter(
-#         # created_by=request.user,
-#         status="Completed"
-#     ).count()
-    
-
-#     pending_projects = Project.objects.filter(
-#         # created_by=request.user,
-#         status="Pending"
-#     ).count()
-
-#     recent_clients = Client.objects.filter(
-#         # assigned_to=request.user
-#     ).order_by("-created_at")[:5]
-
-#     recent_projects = Project.objects.filter(
-#         # created_by=request.user
-#     ).select_related(
-#         "client"
-#     ).order_by("-created_at")[:5]
-
-#     context = {
-
-#         "total_clients": total_clients,
-
-#         "running_projects": running_projects,
-
-#         "completed_projects": completed_projects,
-
-#         "pending_projects": pending_projects,
-
-#         "recent_clients": recent_clients,
-
-#         "recent_projects": recent_projects,
-
-#     }
-
-#     return render(
-
-#         request,
-
-#         "sales_dashboard.html",
-
-#         context
-
-#     )
-
-
 
 @sales_required
 def sales_dashboard(request):
@@ -736,43 +645,8 @@ from django.db.models import Sum
 
 
 
-# def client_list(request):
 
-#     search = request.GET.get("search", "")
 
-#     clients = Client.objects.all().order_by("-created_at")
-
-#     if search:
-
-#         clients = clients.filter(
-
-#             Q(client_name__icontains=search) |
-
-#             Q(email__icontains=search) |
-
-#             Q(phone__icontains=search)
-
-#         )
-
-#     paginator = Paginator(clients, 10)
-
-#     page = request.GET.get("page")
-
-#     clients = paginator.get_page(page)
-
-#     context = {
-
-#         "clients": clients,
-
-#         "search": search,
-
-#     }
-
-#     return render(
-#         request,
-#         "client_list.html",
-#         context
-#     )
 
 def client_list(request):
 
@@ -974,39 +848,7 @@ def delete_client(request, id):
     return render(  request, "delete_client.html", {"client": client } )
 
 
-# ==========================================
-# Project List
-# ==========================================
 
-# @admin_required
-# def project_list(request):
-
-#     search = request.GET.get("search") or ""
-
-#     projects = Project.objects.select_related(
-#         "client",
-#         "created_by"
-#     ).order_by("-created_at")
-
-#     if search:
-
-#         projects = projects.filter(
-#             project_name__icontains=search
-#         )
-
-#     context = {
-
-#         "projects": projects,
-
-#         "search": search
-
-#     }
-
-#     return render(
-#         request,
-#         "project/project_list.html",
-#         context
-#     )
 def project_list(request):
 
     if not request.user.is_authenticated:
